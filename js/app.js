@@ -1,24 +1,46 @@
 /**
- * Este arquivo contém o código principal para funcionamento do gerador
+ * Arquivo principal da aplicação Mighty Blade Builder.
  */
 
-/**
- * Configurações temporarias para testar a inicialização do app
- */
-const APP_CONFIG = {
-    name: "Mighty Blade Builder",
-    version: "0.1.0",
-    ruleset: "mighty-blade-3.5"
+import { criarPersonagem } from "./core/character.js";
+
+import { salvarPersonagem, listarPersonagens, buscarPersonagem, atualizarPersonagem, excluirPersonagem } from "./core/storage.js";
+
+const CONFIGURACAO_APLICACAO = {
+    nome: "Mighty Blade Builder",
+    versao: "0.1.0",
+    sistema: "mighty-blade-3.5"
 };
 
-function initializeApp() {
+/**
+ * Cria um personagem e o armazena.
+ */
+function criarNovoPersonagem() {
+    const personagem = criarPersonagem();
 
-    console.log(`${APP_CONFIG.name} iniciado.`);
-    console.log(`Versão: ${APP_CONFIG.version}`);
-    console.log(`Sistema: ${APP_CONFIG.ruleset}`);
-
-    document.body.dataset.appInitialized = "true";
-
+    return salvarPersonagem(personagem);
 }
 
-document.addEventListener("DOMContentLoaded", initializeApp);
+/**
+ * Recupera todos os personagens armazenados.
+ */
+function carregarPersonagens() {
+    return listarPersonagens();
+}
+
+/**
+ * Inicializa a aplicação.
+ */
+function inicializarAplicacao() {
+    console.log(`${CONFIGURACAO_APLICACAO.nome} iniciado.`);
+    console.log(`Versão: ${CONFIGURACAO_APLICACAO.versao}`);
+    console.log(`Sistema: ${CONFIGURACAO_APLICACAO.sistema}`);
+
+    const personagens = carregarPersonagens();
+
+    console.log(`Personagens armazenados: ${personagens.length}`);
+
+    document.body.dataset.appInitialized = "true";
+}
+
+document.addEventListener("DOMContentLoaded", inicializarAplicacao);
