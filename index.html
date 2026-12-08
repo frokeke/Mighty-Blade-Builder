@@ -37,14 +37,37 @@ Gerador de fichas de Mighty Blade com funcionamento inspirado no C.R.I.S (eu esp
                 </p>
             </div>
         </section>
-        <section id="criacao-personagem">
-            <h2 id="criacao-personagem-titulo">
-                [TEMPLATE_MESSAGE] Criação de personagem
-            </h2>
-            <p>
-                [TEMPLATE_MESSAGE] Área de criação de personagem.
-            </p>
-        </section>
+        
+<section id="criacao-personagem">
+    <h2 id="criacao-personagem-titulo">
+        Criação de personagem
+    </h2>
+
+    <form id="formulario-personagem">
+        <fieldset>
+            <legend>Informações básicas</legend>
+
+            <label for="nome-personagem">Nome do personagem:</label>
+            <input type="text" id="nome-personagem" name="nome" required>
+        </fieldset>
+
+        <fieldset>
+            <legend>Raça e classe</legend>
+
+            <label for="raca-personagem">Raça:</label>
+            <select id="raca-personagem" name="raca" required>
+                <option value="">Selecione uma raça</option>
+            </select>
+
+            <label for="classe-personagem">Classe:</label>
+            <select id="classe-personagem" name="classe" required>
+                <option value="">Selecione uma classe</option>
+            </select>
+        </fieldset>
+            <button type="submit">Criar personagem</button>
+        </form>
+    </section>
+
     </main>
 </body>
 
